@@ -57,8 +57,30 @@ def mostrarhistorial(movimientos):
             print(f"categoria: {movimiento['categoria']}\n" )
             print(f"tipo: {movimiento['tipo']}\n" )
 
+def calcularingresosgastos(movimientos):
+    total_ingresos=0
+    total_gastos=0
+    for movimiento in movimientos:
+        if  movimiento['tipo'] == 'ingreso':
+            total_ingresos+=movimiento['cantidad']
+        elif movimiento['tipo'] == 'gasto':
+            total_gastos+=movimiento['cantidad']
+    return total_ingresos,total_gastos
+
 resultado=registraringresos(movimientos)
 print(resultado)
 resultado_gasto=registrargastos(movimientos)
 print(resultado_gasto)
 resultado_historial=mostrarhistorial(movimientos)
+resultado_calcular=calcularingresosgastos(movimientos)
+print(resultado_calcular)
+
+
+# Una tupla (tuple) es una estructura de datos que permite almacenar varios valores dentro de una sola variable.
+# numeros_tupla = (10, 20, 30) 
+# En una tupla no puedes modificar sus valores.
+#puedes acceder a los valores mediante índices, igual que en una lista
+#El desempaquetado (tuple unpacking) consiste en tomar los valores almacenados dentro de una tupla y asignarlos a diferentes variables.
+#datos = (100, 200, 300)
+#a, b, c = datos
+#un return crea una tupla automaticamente.
