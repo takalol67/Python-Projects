@@ -52,13 +52,13 @@ def mostrarhistorial(movimientos):
         print("No hay movimientos registrados")
     else:
         for movimiento in movimientos:
-            print(f"descripcion: {movimiento['descripcion']}" )
-            print(f"cantidad: {movimiento['cantidad']}" )
-            
+            print(f"descripcion: {movimiento['descripcion']}\n" )
+            print(f"cantidad: {movimiento['cantidad']}\n" )
+            print(f"categoria: {movimiento['categoria']}\n" )
+            print(f"tipo: {movimiento['tipo']}\n" )
 
 resultado=registraringresos(movimientos)
 print(resultado)
 resultado_gasto=registrargastos(movimientos)
 print(resultado_gasto)
 resultado_historial=mostrarhistorial(movimientos)
-print(resultado_historial)
