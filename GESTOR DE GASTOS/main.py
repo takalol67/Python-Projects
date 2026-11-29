@@ -67,13 +67,34 @@ def calcularingresosgastos(movimientos):
             total_gastos+=movimiento['cantidad']
     return total_ingresos,total_gastos
 
+def calcularbalance(movimientos):
+    ingresos,gastos=calcularingresosgastos(movimientos) #desempaqutado de tupla en calcularingresosgastos.
+    balance=ingresos-gastos
+    return balance
+
+def buscarmovimientos_categoria(movimientos):
+    categoria_busqueda = input("¿Qué categoría deseas buscar?: ")
+    categoria_busqueda = categoria_busqueda.strip().lower()
+    encontrado=False
+    for movimiento in movimientos:
+        if categoria_busqueda == movimiento["categoria"].strip().lower():
+            print(movimiento)
+            encontrado=True
+    if not encontrado:
+        print("No se encontraron movimientos.")
+
+
+
 resultado=registraringresos(movimientos)
 print(resultado)
 resultado_gasto=registrargastos(movimientos)
 print(resultado_gasto)
-resultado_historial=mostrarhistorial(movimientos)
+mostrarhistorial(movimientos)
 resultado_calcular=calcularingresosgastos(movimientos)
 print(resultado_calcular)
+balance=calcularbalance(movimientos)
+print(balance)
+buscarmovimientos_categoria(movimientos)
 
 
 # Una tupla (tuple) es una estructura de datos que permite almacenar varios valores dentro de una sola variable.
@@ -83,4 +104,4 @@ print(resultado_calcular)
 #El desempaquetado (tuple unpacking) consiste en tomar los valores almacenados dentro de una tupla y asignarlos a diferentes variables.
 #datos = (100, 200, 300)
 #a, b, c = datos
-#un return crea una tupla automaticamente.
+#cuando devuelves varios valores separados por comas, Python los empaqueta en una tupla..
