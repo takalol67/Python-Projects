@@ -23,7 +23,42 @@ def registraringresos(movimientos):
     }
     movimientos.append(movimiento)
     return movimiento
+def registrargastos(movimientos):
+    descripcion= input("Describa su gasto: ")
+    valor_valido=False
+    while not valor_valido:
+        try:
+            cantidad=float(input("Diga la cantidad que gastó: "))
+            if cantidad <=0:
+                print("Agregue un numero válido")
+            else:
+                valor_valido=True
+        except ValueError:
+            valor_valido=False
+            print("Agregue una cantidad válida")
+    tipo ="gasto"
+    categoria=input("Diga la categoria: ")
+    movimiento = {
+        "descripcion":descripcion,
+        "cantidad": cantidad,
+        "categoria": categoria,
+        "tipo": tipo
+    }
+    movimientos.append(movimiento)
+    return movimiento
+
+def mostrarhistorial(movimientos):
+    if not movimientos:
+        print("No hay movimientos registrados")
+    else:
+        for movimiento in movimientos:
+            print(f"descripcion: {movimiento['descripcion']}" )
+            print(f"cantidad: {movimiento['cantidad']}" )
+            
 
 resultado=registraringresos(movimientos)
 print(resultado)
-print(movimientos)
+resultado_gasto=registrargastos(movimientos)
+print(resultado_gasto)
+resultado_historial=mostrarhistorial(movimientos)
+print(resultado_historial)
