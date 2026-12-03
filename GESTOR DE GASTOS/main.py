@@ -1,12 +1,15 @@
+# Una tupla (tuple) es una estructura de datos que permite almacenar varios valores dentro de una sola variable.
+# numeros_tupla = (10, 20, 30) 
+# En una tupla no puedes modificar sus valores.
+#puedes acceder a los valores mediante índices, igual que en una lista
+#El desempaquetado (tuple unpacking) consiste en tomar los valores almacenados dentro de una tupla y asignarlos a diferentes variables.
+#datos = (100, 200, 300)
+#a, b, c = datos
+#cuando devuelves varios valores separados por comas, Python los empaqueta en una tupla..
+
 movimientos=[]
-print("\n===== GESTOR DE GASTOS PERSONALES =====\n"
-      "1. Registrar ingreso\n"
-      "2. Registrar gasto\n"
-      "3. Mostrar historial de movimientos\n"
-      "4. Calcular total de ingresos y gastos\n"
-      "5. Consultar balance\n"
-      "6. Buscar movimientos por categoría\n"
-      "7. Salir")
+
+
 def registraringresos(movimientos):
     descripcion= input("Describa su ingreso: ")
     valor_valido=False
@@ -30,6 +33,7 @@ def registraringresos(movimientos):
     }
     movimientos.append(movimiento)
     return movimiento
+    
 def registrargastos(movimientos):
     descripcion= input("Describa su gasto: ")
     valor_valido=False
@@ -92,23 +96,42 @@ def buscarmovimientos_categoria(movimientos):
 
 
 
-resultado=registraringresos(movimientos)
-print(resultado)
-resultado_gasto=registrargastos(movimientos)
-print(resultado_gasto)
-mostrarhistorial(movimientos)
-resultado_calcular=calcularingresosgastos(movimientos)
-print(resultado_calcular)
-balance=calcularbalance(movimientos)
-print(balance)
-buscarmovimientos_categoria(movimientos)
 
+opcion=0
+while opcion != 7:
+    print("\n===== GESTOR DE GASTOS PERSONALES =====\n"
+    "1. Registrar ingreso\n"
+    "2. Registrar gasto\n"
+    "3. Mostrar historial de movimientos\n"
+    "4. Calcular total de ingresos y gastos\n"
+    "5. Consultar balance\n"
+    "6. Buscar movimientos por categoría\n"
+    "7. Salir")
+    try:
+        opcion=int(input("Seleccione una opción: "))
+    except ValueError:
+        print("Seleccione una opcion válida.")
+        opcion=0
+    else:
+        match opcion:
+            case 1:
+                resultado=registraringresos(movimientos)
+                print(resultado)
 
-# Una tupla (tuple) es una estructura de datos que permite almacenar varios valores dentro de una sola variable.
-# numeros_tupla = (10, 20, 30) 
-# En una tupla no puedes modificar sus valores.
-#puedes acceder a los valores mediante índices, igual que en una lista
-#El desempaquetado (tuple unpacking) consiste en tomar los valores almacenados dentro de una tupla y asignarlos a diferentes variables.
-#datos = (100, 200, 300)
-#a, b, c = datos
-#cuando devuelves varios valores separados por comas, Python los empaqueta en una tupla..
+            case 2:
+                resultado_gasto=registrargastos(movimientos)
+                print(resultado_gasto)
+            case 3:
+                mostrarhistorial(movimientos)
+            case 4:
+                resultado_calcular=calcularingresosgastos(movimientos)
+                print(resultado_calcular)
+            case 5:
+                balance=calcularbalance(movimientos)
+                print(balance)
+            case 6:
+                buscarmovimientos_categoria(movimientos)
+            case 7:
+                print("Gracias por usar el gestor de gastos.")
+            case _:
+                print("Opción no válida.")
