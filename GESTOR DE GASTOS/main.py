@@ -109,14 +109,23 @@ def calcularbalance(movimientos):
     return balance
 
 def buscarmovimientos_categoria(movimientos):
-    categoria_busqueda = input("¿Qué categoría deseas buscar?: ")
-    categoria_busqueda = categoria_busqueda.strip().lower()
+    if not movimientos:
+        print("No hay movimientos registrados.")
+        return
     encontrado=False
+    categoria_vacia = False
+    while not categoria_vacia:
+        categoria_busqueda = input("¿Qué categoría deseas buscar?: ")
+        categoria_busqueda = categoria_busqueda.strip().lower()
+        if not categoria_busqueda:
+            print("ingrese una categoria valida.")
+        else:
+            categoria_vacia=True
     for movimiento in movimientos:
         if categoria_busqueda == movimiento["categoria"].strip().lower():
             print(movimiento)
             encontrado=True
-    if not encontrado:
+    if not encontrado: 
         print("No se encontraron movimientos.")
 
 
