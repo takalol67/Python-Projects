@@ -5,38 +5,61 @@
 #El desempaquetado (tuple unpacking) consiste en tomar los valores almacenados dentro de una tupla y asignarlos a diferentes variables.
 #datos = (100, 200, 300)
 #a, b, c = datos
-#cuando devuelves varios valores separados por comas, Python los empaqueta en una tupla..
+#cuando  return devuelve varios valores separados por comas, Python los empaqueta en una tupla..
 
 movimientos=[]
+def solicitardatos(tipo):
 
+    if tipo == "ingreso":
+        mensaje_descripcion = "Describa su ingreso: "
+        mensaje_cantidad = "Diga la cantidad que desea ingresar: "
 
-def registraringresos(movimientos):
-    descripcion_valida=False
+    elif tipo == "gasto":
+        mensaje_descripcion = "Describa su gasto: "
+        mensaje_cantidad = "Diga la cantidad que desea gastar: "
+
+    else:
+        raise ValueError("Tipo de movimiento no válido.") #provocamos una excepcion manualmente.
+
+    descripcion_valida = False
     while not descripcion_valida:
-        descripcion= input("Describa su ingreso: ").strip()
+        descripcion = input(mensaje_descripcion).strip()
+
         if not descripcion:
-            print("Diga una descripción válida. ")
+            print("Diga una descripción válida.")
         else:
-            descripcion_valida=True
-    valor_valido=False
+            descripcion_valida = True
+
+    valor_valido = False
     while not valor_valido:
         try:
-            cantidad=float(input("Diga la cantidad que desea ingresar: "))
-            if cantidad <=0:
-                print("Agregue un numero valido")
+            cantidad = float(input(mensaje_cantidad))
+
+            if cantidad <= 0:
+                print("Agregue un número válido.")
             else:
-                valor_valido=True
+                valor_valido = True
+
         except ValueError:
-            valor_valido=False
-            print("Diga una cantidad valida.")
-    tipo="ingreso"
-    categoria_valida=False
+            print("Diga una cantidad válida.")
+
+    categoria_valida = False
     while not categoria_valida:
-        categoria=input("Diga la categoria: ").strip()
+        categoria = input("Diga la categoría: ").strip()
+
         if not categoria:
             print("Diga una categoría válida.")
         else:
-            categoria_valida=True
+            categoria_valida = True
+
+    return descripcion, cantidad, categoria
+
+
+
+def registraringresos(movimientos):
+    tipo="ingreso"
+    descripcion,cantidad,categoria=solicitardatos(tipo)
+    
     movimiento = {
         "descripcion": descripcion,
         "cantidad": cantidad,
@@ -44,29 +67,13 @@ def registraringresos(movimientos):
         "tipo": tipo
     }
     movimientos.append(movimiento)
-    return movimiento
+    return ("Se ha registrado correctamente.")
     
 def registrargastos(movimientos):
-    descripcion_valida=False
-    while not descripcion_valida:
-        descripcion= input("Describa su gasto: ").strip()
-        if not descripcion:
-            print("Diga una descripción válida. ")
-        else:
-            descripcion_valida=True
-    valor_valido=False
-    while not valor_valido:
-        try:
-            cantidad=float(input("Diga la cantidad que gastó: "))
-            if cantidad <=0:
-                print("Agregue un numero válido")
-            else:
-                valor_valido=True
-        except ValueError:
-            valor_valido=False
-            print("Agregue una cantidad válida")
     tipo ="gasto"
-    categoria=input("Diga la categoria: ")
+    descripcion,cantidad,categoria=solicitardatos(tipo)
+    
+    
     movimiento = {
         "descripcion":descripcion,
         "cantidad": cantidad,
@@ -74,7 +81,7 @@ def registrargastos(movimientos):
         "tipo": tipo
     }
     movimientos.append(movimiento)
-    return movimiento
+    return ("Se ha registrado correctamente.")
 
 def mostrarhistorial(movimientos):
     if not movimientos:
