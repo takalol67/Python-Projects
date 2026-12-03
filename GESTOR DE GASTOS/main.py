@@ -1,5 +1,12 @@
 movimientos=[]
-
+print("\n===== GESTOR DE GASTOS PERSONALES =====\n"
+      "1. Registrar ingreso\n"
+      "2. Registrar gasto\n"
+      "3. Mostrar historial de movimientos\n"
+      "4. Calcular total de ingresos y gastos\n"
+      "5. Consultar balance\n"
+      "6. Buscar movimientos por categoría\n"
+      "7. Salir")
 def registraringresos(movimientos):
     descripcion= input("Describa su ingreso: ")
     valor_valido=False
