@@ -11,7 +11,13 @@ movimientos=[]
 
 
 def registraringresos(movimientos):
-    descripcion= input("Describa su ingreso: ")
+    descripcion_valida=False
+    while not descripcion_valida:
+        descripcion= input("Describa su ingreso: ").strip()
+        if not descripcion:
+            print("Diga una descripción válida. ")
+        else:
+            descripcion_valida=True
     valor_valido=False
     while not valor_valido:
         try:
@@ -24,7 +30,13 @@ def registraringresos(movimientos):
             valor_valido=False
             print("Diga una cantidad valida.")
     tipo="ingreso"
-    categoria=input("Diga la categoria: ")
+    categoria_valida=False
+    while not categoria_valida:
+        categoria=input("Diga la categoria: ").strip()
+        if not categoria:
+            print("Diga una categoría válida.")
+        else:
+            categoria_valida=True
     movimiento = {
         "descripcion": descripcion,
         "cantidad": cantidad,
@@ -35,7 +47,13 @@ def registraringresos(movimientos):
     return movimiento
     
 def registrargastos(movimientos):
-    descripcion= input("Describa su gasto: ")
+    descripcion_valida=False
+    while not descripcion_valida:
+        descripcion= input("Describa su gasto: ").strip()
+        if not descripcion:
+            print("Diga una descripción válida. ")
+        else:
+            descripcion_valida=True
     valor_valido=False
     while not valor_valido:
         try:
